@@ -34,14 +34,19 @@ pip install -r requirements.txt
 pytest -v                             # 5/5 automated unit tests
 python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
+pip install weasyprint                # PDF build dependency
+python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliverables
 ```
 
 ## Artifact Inventory
 - `src/utils.py`, `src/solver.py` — Martelli (2019) Pb-17Li viscosity & Smolentsev MHD solver
+- `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
 - `scripts/generate_figures.py` — Publication figure generator
 - `tests/test_mhd.py` — 5-test automated verification suite
-- `figures/figure{1,2}_{300dpi.png,vector.svg}` — Publication-grade figures
-- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf`
+- `figures/figure{1,2}_vector.svg` — Publication-grade vector figures (300-DPI PNGs via `scripts/generate_figures.py`)
+- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 
 ## Key References
 - Martelli, Venturini & Utili (2019), *Fusion Eng. Des.* 138, 183–195 — doi:10.1016/j.fusengdes.2018.11.028
