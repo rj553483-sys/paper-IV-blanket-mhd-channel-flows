@@ -1,7 +1,7 @@
 # Paper IV — High-Hartmann Shercliff-Hartmann Magnetohydrodynamic Boundary Layer Collapse and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-14%2F14%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-20%2F20%20passing-0f766e)
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-27%2C216.6%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
@@ -38,7 +38,7 @@ $$\left|\frac{dP}{dz}\right|_{\text{cond}} = \sigma u_0 B_0^2\frac{c_w}{1 + c_w}
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 14/14 automated unit tests
+python -m pytest -v                             # 20/20 automated unit tests
 python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
@@ -58,6 +58,7 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 
 - `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
 - `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
+- `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` - peer-reviewed benchmark fixtures (square-duct Shercliff 1953 / Hunt 1965 series solutions evaluated with LM-MHD-Toolbox; Martelli et al. 2019 Pb-17Li property correlations) and 6 comparison tests. Finding: at Ha = 27,216.6 the insulating 1/Ha limit agrees with the square-duct series within 1 %, but the conducting-wall correlation c_w/(1+c_w) (infinite parallel plates) exceeds the square-duct Hunt solution by ~48 % at c_w = 0.01 (0.9901 vs 0.6686 MPa/m) and ~21 % at the FCI c_w = 0.00452; the repository viscosity fit exp(1430/T) differs from the Schulz Eq. (8) form quoted by Martelli et al. (exp(1400/T)) and from the Mogahed Eq. (9) correlation they recommend.
 - `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
 
 ## Key References

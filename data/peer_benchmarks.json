@@ -1,0 +1,378 @@
+{
+  "schema": "paper-IV peer benchmark fixtures v1",
+  "generated": "2026-12-24",
+  "purpose": "Reference fixtures from peer-reviewed analytical MHD duct solutions and the Pb-17Li property review, used by tests/test_peer_benchmarks.py to compare the Paper IV screening correlations. Nothing here is experimental data.",
+  "design_point": {
+    "B0_T": 10.0,
+    "a_m": 0.1,
+    "u0_m_s": 1.0,
+    "sigma_S_m": 1000000.0,
+    "note": "K = (-dp/dz)/(sigma*u0*B0^2); sigma*u0*B0^2 = 100 MPa/m at this design point."
+  },
+  "duct_series_reference": {
+    "description": "Fully developed laminar flow in a square duct (b/a = 1), magnetic field normal to the Hartmann walls, side walls electrically insulating, Hartmann walls with thin-wall conductance ratio c_w. K evaluated from the Hunt (1965) series solution (which reduces to Shercliff (1953) for c_w = 0) in the formulation of Ni et al. (2007), Appendix A, as implemented by the open-source LM-MHD-Toolbox (HuntII class).",
+    "evaluated_with": {
+      "repository": "https://github.com/aurora-multiphysics/LM-MHD-Toolbox",
+      "commit": "8216385750f8141d7ce223bf4d1ffafa1ea86cd7",
+      "class": "mhdtools.analytic.HuntII",
+      "license": "GPL-3.0 (used only to generate these numeric reference values; no code copied)"
+    },
+    "convergence_check_K_cw0p01_Ha27216": {
+      "800": 0.006686755307717233,
+      "1500": 0.006686380856755348,
+      "3000": 0.006686322143778347
+    },
+    "sources": [
+      {
+        "citation": "Shercliff, J. A. (1953). Steady motion of conducting fluids in pipes under transverse magnetic fields. Math. Proc. Cambridge Philos. Soc. 49(1), 136-144.",
+        "doi": "10.1017/S0305004100028139",
+        "verified": "Crossref"
+      },
+      {
+        "citation": "Hunt, J. C. R. (1965). Magnetohydrodynamic flow in rectangular ducts. J. Fluid Mech. 21(4), 577-590.",
+        "doi": "10.1017/S0022112065000344",
+        "verified": "Crossref"
+      },
+      {
+        "citation": "Sloan, D. M. & Smith, P. (1966). Magnetohydrodynamic flow in a rectangular pipe between conducting plates. ZAMM 46, 439-443.",
+        "doi": "10.1002/zamm.19660460705",
+        "verified": "Crossref"
+      },
+      {
+        "citation": "Ni, M.-J., Munipalli, R., Huang, P., Morley, N. B. & Abdou, M. A. (2007). A current density conservative scheme for incompressible MHD flows at a low magnetic Reynolds number. Part II: On an arbitrary collocated mesh. J. Comput. Phys. 227, 205-228.",
+        "doi": "10.1016/j.jcp.2007.07.023",
+        "verified": "Crossref"
+      }
+    ],
+    "cases": [
+      {
+        "Ha": 20,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.06523704704317203,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.05,
+        "solver_over_reference": 0.7664356721559058,
+        "dpdz_reference_MPa_m": 6.523704704317203,
+        "dpdz_solver_MPa_m": 5.0
+      },
+      {
+        "Ha": 20,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0697269228710567,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 0.06453689121481666,
+        "dpdz_reference_MPa_m": 6.972692287105669,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 20,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.07503714423859485,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 0.13194785328620479,
+        "dpdz_reference_MPa_m": 7.503714423859485,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 20,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.10991502289572361,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 0.43323511531470826,
+        "dpdz_reference_MPa_m": 10.991502289572361,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      },
+      {
+        "Ha": 100,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.011044355416375877,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.01,
+        "solver_over_reference": 0.9054398942262061,
+        "dpdz_reference_MPa_m": 1.1044355416375877,
+        "dpdz_solver_MPa_m": 1.0
+      },
+      {
+        "Ha": 100,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.015517532045729357,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 0.28999191513264827,
+        "dpdz_reference_MPa_m": 1.5517532045729356,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 100,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0207150943137759,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 0.47796017479030106,
+        "dpdz_reference_MPa_m": 2.07150943137759,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 100,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.05272086291034614,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 0.903229670197653,
+        "dpdz_reference_MPa_m": 5.272086291034614,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      },
+      {
+        "Ha": 500,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0020833625138480046,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.002,
+        "solver_over_reference": 0.9599865538071756,
+        "dpdz_reference_MPa_m": 0.20833625138480047,
+        "dpdz_solver_MPa_m": 0.2
+      },
+      {
+        "Ha": 500,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.006464128074564059,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 0.6961432051107334,
+        "dpdz_reference_MPa_m": 0.646412807456406,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 500,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.01138505425171541,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 0.8696480385693461,
+        "dpdz_reference_MPa_m": 1.138505425171541,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 500,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.038140174317112155,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 1.2485272674195047,
+        "dpdz_reference_MPa_m": 3.8140174317112154,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      },
+      {
+        "Ha": 1000,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0010286970920910454,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.001,
+        "solver_over_reference": 0.9721034575564782,
+        "dpdz_reference_MPa_m": 0.10286970920910454,
+        "dpdz_solver_MPa_m": 0.1
+      },
+      {
+        "Ha": 1000,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.005351952245029463,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 0.840806985946588,
+        "dpdz_reference_MPa_m": 0.5351952245029463,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 1000,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.010089305353529818,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 0.9813351615476645,
+        "dpdz_reference_MPa_m": 1.0089305353529818,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 1000,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.033799788490673104,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 1.4088563788553847,
+        "dpdz_reference_MPa_m": 3.37997884906731,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      },
+      {
+        "Ha": 5000,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0002024772174734177,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0002,
+        "solver_over_reference": 0.9877654508278547,
+        "dpdz_reference_MPa_m": 0.020247721747341768,
+        "dpdz_solver_MPa_m": 0.02
+      },
+      {
+        "Ha": 5000,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.004312925927534445,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 1.04336566676112,
+        "dpdz_reference_MPa_m": 0.43129259275344445,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 5000,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.008388555863253664,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 1.180297331317957,
+        "dpdz_reference_MPa_m": 0.8388555863253664,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 5000,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.023888271652412932,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 1.9934069869905244,
+        "dpdz_reference_MPa_m": 2.388827165241293,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      },
+      {
+        "Ha": 27216.5527,
+        "wall_conductance_ratio_cw": 0.0,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 3.693423892594864e-05,
+        "fourier_terms": 1500,
+        "K_solver_current": 3.674234613849534e-05,
+        "solver_over_reference": 0.9948044743026102,
+        "dpdz_reference_MPa_m": 0.0036934238925948643,
+        "dpdz_solver_MPa_m": 0.0036742346138495343
+      },
+      {
+        "Ha": 27216.5527,
+        "wall_conductance_ratio_cw": 0.0045203,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.0037191966237327323,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.0044999588360732975,
+        "solver_over_reference": 1.209927651406868,
+        "dpdz_reference_MPa_m": 0.37191966237327323,
+        "dpdz_solver_MPa_m": 0.4499958836073297
+      },
+      {
+        "Ha": 27216.5527,
+        "wall_conductance_ratio_cw": 0.01,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.006686380856755348,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.009900990099009901,
+        "solver_over_reference": 1.4807696885837407,
+        "dpdz_reference_MPa_m": 0.6686380856755347,
+        "dpdz_solver_MPa_m": 0.9900990099009901
+      },
+      {
+        "Ha": 27216.5527,
+        "wall_conductance_ratio_cw": 0.05,
+        "aspect_ratio_b_over_a": 1.0,
+        "K_reference": 0.014238508326830341,
+        "fourier_terms": 1500,
+        "K_solver_current": 0.047619047619047616,
+        "solver_over_reference": 3.3443845749850523,
+        "dpdz_reference_MPa_m": 1.4238508326830341,
+        "dpdz_solver_MPa_m": 4.761904761904762
+      }
+    ]
+  },
+  "pb17li_properties_martelli_2019": {
+    "source": {
+      "citation": "Martelli, D., Venturini, A. & Utili, M. (2019). Literature review of lead-lithium thermophysical properties. Fusion Eng. Des. 138, 183-195.",
+      "doi": "10.1016/j.fusengdes.2018.11.028",
+      "verified": "Crossref metadata; equations read from the open author-repository PDF (arpi.unipi.it)"
+    },
+    "findings": [
+      "Martelli et al. Eq. (8) is the Schulz Arrhenius correlation mu[mPa s] = 0.187*exp(11640/(R*T)), i.e. 1.87e-4*exp(1400.05/T) Pa s. The repository uses exp(1430/T).",
+      "Martelli et al. recommend the Mogahed polynomial, Eq. (9): mu[Pa s] = 0.0061091 - 2.2574e-5*T + 3.766e-8*T^2 - 2.2887e-11*T^3 (valid up to 600 C).",
+      "Martelli et al. select the Stankus et al. density correlation, Eq. (1): rho = 10534.01 - 1.20784*T kg/m3. The repository uses rho = 9300 kg/m3."
+    ],
+    "values": [
+      {
+        "T_K": 650.0,
+        "mu_repo_arrhenius_Pa_s": 0.0016876775243941807,
+        "mu_schulz_eq8_Pa_s": 0.0016116741921309008,
+        "mu_mogahed_eq9_recommended_by_martelli_Pa_s": 0.001062007624999999,
+        "density_stankus_eq1_kg_m3": 9748.914,
+        "density_repo_kg_m3": 9300.0,
+        "Ha_repo_mu": 24341.944429771964,
+        "Ha_mogahed_mu": 30685.710437419595
+      },
+      {
+        "T_K": 723.15,
+        "mu_repo_arrhenius_Pa_s": 0.0013509567737029886,
+        "mu_schulz_eq8_Pa_s": 0.0012961449350232526,
+        "mu_mogahed_eq9_recommended_by_martelli_Pa_s": 0.0008237164555205869,
+        "density_stankus_eq1_kg_m3": 9660.560504000001,
+        "density_repo_kg_m3": 9300.0,
+        "Ha_repo_mu": 27206.913346217923,
+        "Ha_mogahed_mu": 34842.64603616766
+      },
+      {
+        "T_K": 773.15,
+        "mu_repo_arrhenius_Pa_s": 0.0011887825855049034,
+        "mu_schulz_eq8_Pa_s": 0.0011436097096505706,
+        "mu_mogahed_eq9_recommended_by_martelli_Pa_s": 0.0005902584759069646,
+        "density_stankus_eq1_kg_m3": 9600.168504000001,
+        "density_repo_kg_m3": 9300.0,
+        "Ha_repo_mu": 29003.39135586226,
+        "Ha_mogahed_mu": 41160.33340374522
+      }
+    ]
+  },
+  "citation_audit": [
+    {
+      "cited_in": "README.md Key References; data/benchmark_summary.json",
+      "cited_as": "Smolentsev et al. (2010), Fusion Eng. Des. 85(7-9), 1107-1112, doi:10.1016/j.fusengdes.2010.02.011",
+      "verified_resolution": "doi:10.1016/j.fusengdes.2010.02.011 resolves to Fujiki et al. (2010), 'Effect of oxygen on hydrogen retention in W deposition layers formed by hydrogen RF plasma', Fusion Eng. Des. 85, 1094-1097 (Semantic Scholar metadata; DOI handle resolves).",
+      "status": "DOI mismatch"
+    },
+    {
+      "cited_in": "scripts/build_docs.py manuscript reference [2]",
+      "cited_as": "Smolentsev et al. (2010). Characterization of key magnetohydrodynamic phenomena in PbLi flows for the US DCLL blanket. Fusion Eng. Des. 85(7-9), 1107-1112.",
+      "verified_resolution": "Smolentsev, Moreau & Abdou (2008), Fusion Eng. Des. 83, 771-783, doi:10.1016/j.fusengdes.2008.07.023",
+      "status": "year/volume/pages mismatch"
+    },
+    {
+      "cited_in": "scripts/build_docs.py manuscript reference [3]",
+      "cited_as": "Smolentsev et al. (2018). MHD flow and heat transfer in a rectangular duct with a flow channel insert. Fusion Eng. Des. 135, 314-322.",
+      "verified_resolution": "Smolentsev et al. (2018), 'MHD thermohydraulics analysis and supporting R&D for DCLL blanket in the FNSF', Fusion Eng. Des. 135, 314-323, doi:10.1016/j.fusengdes.2017.06.017",
+      "status": "title/pages mismatch (DOI correct)"
+    }
+  ]
+}

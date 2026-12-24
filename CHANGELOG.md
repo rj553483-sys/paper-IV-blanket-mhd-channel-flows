@@ -1,5 +1,11 @@
 # Changelog
 
+## Peer-Reviewed Benchmark Fixtures - 2026-12-24
+
+- Added data/peer_benchmarks.json: 24 square-duct Shercliff/Hunt series reference values (Ha = 20-27,216.6; c_w = 0, 0.0045203, 0.01, 0.05) with verified DOIs (Shercliff 1953, Hunt 1965, Sloan & Smith 1966, Ni et al. 2007), Martelli et al. (2019) Pb-17Li viscosity/density correlation values, and a citation audit.
+- Added tests/test_peer_benchmarks.py (6 tests; suite 14 -> 20). Tests pin the documented comparison: insulating limit agrees within 1 %; conducting-wall correlation exceeds the square-duct series by ~48 % (c_w = 0.01) and ~21 % (FCI).
+- README test badge/count updated to 20/20. No solver code or solver output was changed.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md`.
