@@ -3,27 +3,58 @@
     "publishing_model": "Traditional No-Fee Subscription Publishing Model",
     "author": "Jacob James Rasmussen",
     "orcid": "0009-0009-7084-6523",
-    "viscosity_reference": "Martelli et al. (2019), Fusion Eng. Des. 138, 183, doi:10.1016/j.fusengdes.2018.11.028",
-    "pressure_drop_reference": "Smolentsev et al. (2010, Fusion Eng. Des. 85, 1107; 2018, Fusion Eng. Des. 135, 314)",
-    "hartmann_number_Ha": 27216.55,
-    "hartmann_number_range_Ha": [
-        25000.0,
-        31622.78
+    "property_reference": "Martelli, Venturini & Utili (2019), Fusion Eng. Des. 138, 183-195, doi:10.1016/j.fusengdes.2018.11.028",
+    "pressure_drop_references": [
+        "Hunt (1965), J. Fluid Mech. 21(4), 577-590, doi:10.1017/S0022112065000344",
+        "Shercliff (1953), Math. Proc. Cambridge Philos. Soc. 49(1), 136-144, doi:10.1017/S0305004100028139",
+        "Ni et al. (2007), J. Comput. Phys. 227(1), 205-228, doi:10.1016/j.jcp.2007.07.023",
+        "Sloan & Smith (1966), Z. Angew. Math. Mech. 46(7), 439-443, doi:10.1002/zamm.19660460705",
+        "Smolentsev, Moreau & Abdou (2008), Fusion Eng. Des. 83(5-6), 771-783, doi:10.1016/j.fusengdes.2008.07.023",
+        "Smolentsev et al. (2010), Fusion Eng. Des. 85(7-9), 1196-1205, doi:10.1016/j.fusengdes.2010.02.038",
+        "Smolentsev et al. (2018), Fusion Eng. Des. 135, 314-323, doi:10.1016/j.fusengdes.2017.06.017"
     ],
-    "reynolds_number_Re": 688888.89,
-    "interaction_parameter_N": 1075.27,
-    "half_channel_width_a_m": 0.1,
-    "magnetic_field_B0_T": 10.0,
-    "hartmann_boundary_layer_thickness_um": 3.6742,
-    "hartmann_boundary_layer_thickness_mm": 0.003674,
-    "mhd_pressure_drop_conducting_cw_0p01_MPa_m": 0.9901,
-    "mhd_pressure_drop_fci_cw_0p00452_MPa_m": 0.45,
-    "mhd_pressure_drop_insulating_Shercliff_MPa_m": 0.003674,
-    "wall_conductance_ratio_cw": 0.01,
-    "bulk_velocity_u0_m_s": 1.0,
+    "duct_geometry": {
+        "half_channel_width_a_m": 0.1,
+        "aspect_ratio_b_over_a": 1.0,
+        "wall_configuration": "Hunt Case II: conducting Hartmann walls (c_w), insulating side walls (c_s = 0)"
+    },
     "liquid_metal": "Pb-17Li",
     "reference_temperature_K": 723.15,
-    "fluid_density_kg_m3": 9300.0,
-    "electrical_conductivity_S_m": 1000000.0,
-    "dynamic_viscosity_Pa_s": 0.00135
+    "magnetic_field_B0_T": 10.0,
+    "bulk_velocity_u0_m_s": 1.0,
+    "wall_conductance_ratio_cw": 0.01,
+    "fluid_density_kg_m3": 9659.43,
+    "electrical_conductivity_S_m": 831200.8,
+    "dynamic_viscosity_Pa_s": 0.00082372,
+    "viscosity_model": "Martelli et al. (2019) Table 1 / Eq. (9) (Mogahed et al. 1995, recommended)",
+    "hartmann_number_Ha": 31766.11,
+    "hartmann_number_sensitivity_schulz_vs_mogahed_Ha": [
+        25323.64,
+        31766.11
+    ],
+    "reynolds_number_Re": 1172664.77,
+    "interaction_parameter_N": 860.51,
+    "hartmann_boundary_layer_thickness_um": 3.148,
+    "sidewall_boundary_layer_thickness_mm": 0.5611,
+    "mhd_pressure_drop_conducting_cw_0p01_MPa_m": 0.541124,
+    "mhd_pressure_drop_fci_cw_0p00452_MPa_m": 0.304288,
+    "mhd_pressure_drop_insulating_Shercliff_MPa_m": 0.002629,
+    "mhd_pressure_drop_parallel_plate_limit_cw_0p01_MPa_m": 0.822971,
+    "insulation_reduction_factor_conducting_to_insulating": 205.81,
+    "schulz_eq8_viscosity_sensitivity": {
+        "dynamic_viscosity_Pa_s": 0.00129614,
+        "hartmann_number_Ha": 25323.64,
+        "reynolds_number_Re": 745243.25,
+        "hartmann_boundary_layer_thickness_um": 3.9489,
+        "mhd_pressure_drop_conducting_cw_0p01_MPa_m": 0.562496,
+        "mhd_pressure_drop_insulating_Shercliff_MPa_m": 0.0033
+    },
+    "shared_constants_v21_traceability_square_duct": {
+        "note": "Exact Hunt (1965) / Shercliff (1953) square-duct solution evaluated at frozen shared_physical_constants.json v2.1.0 properties (rho=9300, sigma=1e6, mu=1.35e-3).",
+        "hartmann_number_Ha": 27216.55,
+        "mhd_pressure_drop_conducting_cw_0p01_MPa_m": 0.668632,
+        "mhd_pressure_drop_fci_cw_0p00452_MPa_m": 0.371918,
+        "mhd_pressure_drop_insulating_Shercliff_MPa_m": 0.003693,
+        "insulation_reduction_factor": 181.03
+    }
 }

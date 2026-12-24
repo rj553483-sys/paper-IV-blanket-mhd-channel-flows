@@ -10,7 +10,8 @@ Design principles
 * Read-only: this module never modifies solver state, outputs, or the shared file.
 * Explicit separation between implemented design-point values and literature
   reference values (e.g. implemented ARC-class a = 1.10 m vs. published ARC
-  a = 1.13 m, Sorbom et al. 2015).
+  a = 1.13 m, Sorbom et al. 2015; and frozen v2.1.0 Pb-17Li mirror constants vs.
+  primary-source Martelli et al. 2019 Table 1 correlations).
 * Standard library only (json, hashlib, pathlib), so the check runs in CI
   without extra dependencies.
 
@@ -99,12 +100,10 @@ def validate_schema(data: Dict[str, Any]) -> List[str]:
             errors.append("SI constant %s value is not numeric" % key)
         if entry.get("unit") != unit:
             errors.append("SI constant %s unit is %r, expected %r" % (key, entry.get("unit"), unit))
-    # Internal consistency: mu0 is the conventional 4*pi*1e-7 used by the solvers.
     mu0_entry = si.get("vacuum_permeability_mu0")
     if isinstance(mu0_entry, dict) and isinstance(mu0_entry.get("value"), (int, float)):
         if not math.isclose(mu0_entry["value"], 4.0 * math.pi * 1e-7, rel_tol=1e-15):
             errors.append("vacuum_permeability_mu0 differs from 4*pi*1e-7")
-    # Unit-conversion dimensional guards.
     uc = data.get("unit_conversions", {})
     expected_uc = {"uohm_cm2_to_ohm_m2": 1e-10, "MPa_to_Pa": 1e6, "MJ_to_J": 1e6, "um_to_m": 1e-6}
     for key, val in expected_uc.items():
@@ -121,8 +120,7 @@ def _check(label: str, implemented: Any, shared: Any, kind: str, rel_tol: float 
         ok = len(a_list) == len(b_list) and all(
             math.isclose(float(a), float(b), rel_tol=rel_tol, abs_tol=0.0) for a, b in zip(a_list, b_list)
         )
-    elif isinstance(implemented, (int, float)) and isinstance(shared, (int, float)) \
-            and not isinstance(implemented, bool):
+    elif isinstance(implemented, (int, float)) and isinstance(shared, (int, float))             and not isinstance(implemented, bool):
         ok = math.isclose(float(implemented), float(shared), rel_tol=rel_tol, abs_tol=0.0)
     else:
         ok = implemented == shared
@@ -151,26 +149,34 @@ REPOSITORY_NAME = "paper-IV-blanket-mhd-channel-flows"
 
 
 def solver_parameter_checks(data: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Compare Paper IV (Pb-17Li blanket MHD) solver parameters with the shared reference."""
+    """Compare Paper IV solver geometry and frozen v2.1.0 mirror constants with shared reference.
+
+    Note: The active Paper IV physics solver uses primary-source Martelli et al. (2019)
+    Table 1 correlations (Stankus Eq. 3 density, Hubberstey Eq. 16 conductivity,
+    Mogahed Eq. 9 viscosity) rather than the frozen v2.1.0 mirror values. The frozen
+    v2.1.0 constants are checked via *_SHARED_V21 symbols until a coordinated cross-repo
+    schema bump updates shared_physical_constants.json across all six fusion repos.
+    """
     from . import utils as u
     from .solver import MHDSolver
 
     pb = data["pb17li_martelli_2019"]
-    vc = pb["viscosity_correlation"]
     hr = pb["hartmann_reference"]
     solver = MHDSolver()
-    mu_corr = vc["A_Pa_s"] * math.exp(vc["B_K"] / pb["reference_temperature_K"])
     return [
         _check("T_REF_K [K]", u.T_REF_K, pb["reference_temperature_K"], "implemented design point"),
-        _check("RHO_PB17LI_REF [kg/m^3]", u.RHO_PB17LI_REF, pb["density_kg_m3"], "implemented design point"),
-        _check("SIGMA_PB17LI_REF [S/m]", u.SIGMA_PB17LI_REF, pb["electrical_conductivity_S_m"], "implemented design point"),
-        _check("MU_PB17LI_MARTELLI [Pa.s]", u.MU_PB17LI_MARTELLI, pb["dynamic_viscosity_Pa_s"], "implemented design point"),
-        _check("calc_pb17li_viscosity(T_REF_K) vs A*exp(B/T) [Pa.s]",
-               float(u.calc_pb17li_viscosity(u.T_REF_K)), mu_corr, "constitutive closure", rel_tol=2e-3),
+        _check("RHO_PB17LI_SHARED_V21 [kg/m^3] (frozen v2.1.0 mirror)",
+               u.RHO_PB17LI_SHARED_V21, pb["density_kg_m3"], "frozen v2.1.0 mirror"),
+        _check("SIGMA_PB17LI_SHARED_V21 [S/m] (frozen v2.1.0 mirror)",
+               u.SIGMA_PB17LI_SHARED_V21, pb["electrical_conductivity_S_m"], "frozen v2.1.0 mirror"),
+        _check("MU_PB17LI_SHARED_V21 [Pa.s] (frozen v2.1.0 mirror)",
+               u.MU_PB17LI_SHARED_V21, pb["dynamic_viscosity_Pa_s"], "frozen v2.1.0 mirror"),
         _check("MHDSolver default a [m] (half-channel width)", solver.a, hr["a_m"], "implemented design point"),
         _check("MHDSolver default B0 [T]", solver.B0, hr["B0_T"], "implemented design point"),
-        _check("Ha(B0, a, sigma, mu) at reference",
-               round(u.calc_hartmann_number(solver.B0, solver.a, u.SIGMA_PB17LI_REF, u.MU_PB17LI_MARTELLI), 2),
+        _check("Ha(B0, a, sigma, mu) at frozen v2.1.0 mirror",
+               round(u.calc_hartmann_number(
+                   solver.B0, solver.a, u.SIGMA_PB17LI_SHARED_V21, u.MU_PB17LI_SHARED_V21
+               ), 2),
                hr["Ha_at_723K"], "benchmark"),
     ]
 

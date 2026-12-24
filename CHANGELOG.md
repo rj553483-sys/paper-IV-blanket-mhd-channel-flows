@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.3.0 — 2026-12-24 (Exact Hunt/Shercliff Rectangular-Duct Solver & Martelli 2019 Reconciliation)
+
+### Fixed
+- **Exact Hunt (1965) & Shercliff (1953) Rectangular-Duct Fourier Series:** Replaced the infinite-parallel-plate conducting-wall correlation $K = c_w / (1 + c_w)$ (which overestimated square-duct pressure drop by ~48%, e.g. $0.9901$ vs $0.6686\text{ MPa/m}$ at $\mathrm{Ha} = 27{,}216.6$) with the exact analytical Hunt (1965) Case II and Shercliff (1953) rectangular-duct Fourier series ($\mathrm{Ha}$, $c_w$, aspect ratio $b/a$), verified to converge to $<10^{-6}$ relative error and matching all 24 independent square-duct benchmarks within $<0.1\%$.
+- **Exact 2D Hunt Velocity Slices:** Added `calc_hunt_velocity_slice` and `MHDSolver.compute_sidewall_profile` capturing wall-conductance-dependent M-shaped Hunt side-wall jets ($c_w > 0$) and Hartmann boundary layers without overflow.
+- **Martelli et al. (2019) Primary-Source Property Reconciliation:** Replaced the misattributed `1.87e-4 * exp(1430/T)` viscosity fit and fixed `9300 kg/m^3` / `1.0e6 S/m` constants with exact Table 1 equations from Martelli, Venturini & Utili (2019, doi:10.1016/j.fusengdes.2018.11.028): Stankus Eq. (3) density, Hubberstey Eq. (16) electrical resistivity/conductivity, and Mogahed Eq. (9) recommended viscosity (plus Schulz Eq. 8 experimental viscosity sensitivity). Preserved byte-identical `data/shared_physical_constants.json` (schema v2.1.0) compliance.
+- **Citation & Docstring Corrections:** Removed the erroneous DOI `10.1016/j.fusengdes.2010.02.011` (which resolved to Fujiki et al. 2010); corrected Smolentsev et al. (2008, 2010, 2018) years, titles, page ranges, and DOIs; added verified Hunt (1965), Sloan & Smith (1966), and Ni et al. (2007) citations; corrected `src/` docstrings from "divertor" to "breeding-blanket" channels.
+
+### Regenerated
+- Regenerated `data/raw_simulation_data.csv`, `data/benchmark_summary.json`, and deterministic `figures/figure{1,2}_vector.svg` via `scripts/generate_figures.py` (keeping `src/solver.py` decoupled from committed figures).
+- Expanded `tests/test_mhd.py` and `tests/test_peer_benchmarks.py` (21/21 passing).
+
 ## Peer-Reviewed Benchmark Fixtures - 2026-12-24
 
 - Added data/peer_benchmarks.json: 24 square-duct Shercliff/Hunt series reference values (Ha = 20-27,216.6; c_w = 0, 0.0045203, 0.01, 0.05) with verified DOIs (Shercliff 1953, Hunt 1965, Sloan & Smith 1966, Ni et al. 2007), Martelli et al. (2019) Pb-17Li viscosity/density correlation values, and a citation audit.

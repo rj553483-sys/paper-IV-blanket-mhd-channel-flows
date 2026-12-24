@@ -1,8 +1,8 @@
-# Paper IV — High-Hartmann Shercliff-Hartmann Magnetohydrodynamic Boundary Layer Collapse and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
+# Paper IV — Exact Hunt-Shercliff Magnetohydrodynamic Duct Flow and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-20%2F20%20passing-0f766e)
-![Hartmann](https://img.shields.io/badge/Exact%20Ha-27%2C216.6%20%40%2010%20T-b91c1c)
+![Tests](https://img.shields.io/badge/pytest-21%2F21%20passing-0f766e)
+![Hartmann](https://img.shields.io/badge/Exact%20Ha-31%2C766.1%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
 
@@ -10,64 +10,68 @@
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
 
 > [!NOTE]
-> **Scope & Status:** Tier 2 — Coupled 0D/1D Screening Module (Paper IV, Pb-17Li blanket MHD channel flows). **Validity boundary:** Analytical high-Hartmann Shercliff/Hunt-type 1D MHD channel solutions and pressure-drop correlations. It is **not** a 3D MHD CFD simulation and makes no claim of experimental validation.
+> **Scope & Status:** Tier 2 — Exact Analytical 2D Rectangular-Duct MHD Solver (Paper IV, Pb-17Li breeding-blanket channels). **Validity boundary:** Steady, laminar, fully developed Hunt (1965) Case II (conducting Hartmann walls $c_w$, insulating side walls) and Shercliff (1953) ($c_w = 0$) rectangular-duct Fourier series solutions in uniform transverse magnetic fields. It is **not** a 3D MHD CFD simulation and excludes 3D fringing-field/manifold losses, buoyancy-driven mixed convection, and FCI slot-leakage currents.
 > **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
-> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
+> **Shared constants:** `data/shared_physical_constants.json` (schema v2.1.0) is mirrored byte-identically across the six fusion repositories and validated by `src/constants_loader.py`. The active Paper IV physics solver uses primary-source **Martelli et al. (2019) Table 1** Pb-17Li correlations while retaining frozen v2.1.0 mirror traceability.
 ---
 
 ## Executive Summary
-This repository implements the peer-reviewed high-Hartmann **Pb-17Li breeding-blanket MHD channel flow solver** (**Paper IV**). Anchored to the **Martelli et al. (2019)** Pb-17Li viscosity correlation ($\mu = 1.35\times 10^{-3}\text{ Pa}\cdot\text{s}$ at $723.15\text{ K}$), it resolves the exact reactor Hartmann number **$\text{Ha} = 27{,}216.6$** ($\delta_H = 3.674\ \mu\text{m}$, $\text{Re} = 6.89\times 10^5$, $N = 1{,}075.3$) at $B_0 = 10\text{ T}, a = 0.1\text{ m}, u_0 = 1.0\text{ m/s}$, and quantifies all three **Smolentsev** wall-conductance pressure-gradient regimes.
+This repository implements an exact analytical **Hunt (1965) Case II & Shercliff (1953) rectangular-duct MHD solver** for **Pb-17Li breeding-blanket channels** (**Paper IV**). Anchored directly to the primary-source **Martelli, Venturini & Utili (2019) Table 1** Pb-17Li property correlations at $T = 723.15\text{ K}$ ($\rho = 9{,}659.4\text{ kg/m}^3$, $\sigma = 8.312\times 10^5\text{ S/m}$, $\mu_{\text{Mogahed}} = 8.237\times 10^{-4}\text{ Pa}\cdot\text{s}$), it computes the exact reactor Hartmann number **$\mathrm{Ha} = 31{,}766.1$** ($\delta_H = 3.148\ \mu\text{m}$, $\delta_S = 0.561\text{ mm}$, $\mathrm{Re} = 1.173\times 10^6$, $N = 860.5$; and $\mathrm{Ha} = 25{,}323.6$ under the Schulz Eq. 8 experimental viscosity) at $B_0 = 10\text{ T}, a = 0.1\text{ m}, b/a = 1, u_0 = 1.0\text{ m/s}$. Every pressure gradient is evaluated from the converged rectangular-duct Fourier series ($<10^{-6}$ relative error) and verified within $<0.1\%$ against 24 independent square-duct benchmarks.
 
 ## Governing Equations
-$$\text{Ha} = B_0 a\sqrt{\frac{\sigma}{\mu}}, \qquad \delta_H = \frac{a}{\text{Ha}}, \qquad \mu(T) = 1.87\times 10^{-4}\exp\left(\frac{1430}{T}\right)\text{ Pa}\cdot\text{s}$$
-$$\left|\frac{dP}{dz}\right|_{\text{cond}} = \sigma u_0 B_0^2\frac{c_w}{1 + c_w}, \qquad \left|\frac{dP}{dz}\right|_{\text{ins}} = \frac{\sigma u_0 B_0^2}{\text{Ha}}$$
+$$\mathrm{Ha} = B_0 a\sqrt{\frac{\sigma}{\mu}}, \qquad \delta_H = \frac{a}{\mathrm{Ha}}, \qquad \delta_S = \frac{a}{\sqrt{\mathrm{Ha}}}, \qquad N = \frac{\mathrm{Ha}^2}{\mathrm{Re}}$$
+$$\rho(T) = 10520.35 - 1.19051\,T\ [\text{kg/m}^3], \qquad \rho_{\text{el}}(T) = 103.33\times 10^{-8} - 6.750\times 10^{-11}T + 4.180\times 10^{-13}T^2\ [\Omega\cdot\text{m}]$$
+$$\mu_{\text{Mogahed}}(T) = 0.0061091 - 2.2574\times 10^{-5}T + 3.766\times 10^{-8}T^2 - 2.2887\times 10^{-11}T^3\ [\text{Pa}\cdot\text{s}]$$
+$$K = \frac{-dP/dz}{\sigma u_0 B_0^2} = \frac{1}{\mathrm{Ha}^2 \tilde{Q}}, \qquad \tilde{Q} = \sum_{k=0}^{\infty} \frac{2}{l^2 \alpha_k^4}\left[1 - \frac{P_2\frac{\tanh r_1}{r_1} + P_1\frac{\tanh r_2}{r_2}}{P_1 + P_2}\right], \qquad P_j = \tanh r_j + c_w r_j$$
+where $l = b/a$, $\alpha_k = (2k+1)\pi/(2l)$, $r_{1,k} = \frac{1}{2}(\sqrt{\mathrm{Ha}^2 + 4\alpha_k^2} + \mathrm{Ha})$, and $r_{2,k} = \alpha_k^2 / r_{1,k}$.
 
-## Verified Benchmark Table (`data/benchmark_summary.json`)
-| MHD Wall Regime | Conductance $c_w$ | Exact $\text{Ha}$ | $\delta_H$ ($\mu$m) | $|dP/dz|$ (MPa/m) | Reference |
+## Verified Benchmark Table (`data/benchmark_summary.json`, Square Duct $b/a = 1$)
+| MHD Wall Regime / Property Basis | Conductance $c_w$ | Exact $\mathrm{Ha}$ | $\delta_H$ ($\mu$m) | $|dP/dz|$ (MPa/m) | Reference |
 |---|---:|---:|---:|---:|---|
-| **Conducting Steel Wall** | 0.01000 | 27,216.55 | 3.6742 | **0.9901** | Smolentsev et al. (2010) |
-| **SiC Flow Channel Insert (FCI)** | 0.00452 | 27,216.55 | 3.6742 | **0.4500** | DCLL FCI Target |
-| **Insulating Shercliff Limit** | 0.00000 | 27,216.55 | 3.6742 | **0.003674** | Shercliff (1953) |
+| **Hunt Square Duct (Conducting Wall)** | 0.01000 | 31,766.11 | 3.1480 | **0.5411** | Hunt (1965) Case II |
+| **Hunt Square Duct (SiC FCI Wall)** | 0.00452 | 31,766.11 | 3.1480 | **0.3043** | Hunt (1965) / DCLL |
+| **Shercliff Square Duct (Insulating)** | 0.00000 | 31,766.11 | 3.1480 | **0.002629** | Shercliff (1953) |
+| Parallel-Plate Limit ($b/a \to \infty$) | 0.01000 | 31,766.11 | 3.1480 | 0.8230 | Wide-Channel Asymptote |
+| Schulz Eq. (8) Viscosity Sensitivity | 0.01000 | 25,323.64 | 3.9489 | 0.5625 | Martelli (2019) Eq. 8 |
+| Frozen v2.1.0 Mirror ($\sigma=1$ MS/m, $\mu=1.35$ mPa$\cdot$s) | 0.01000 | 27,216.55 | 3.6742 | 0.6686 | Hunt (1965) Square Duct |
 
 ## Publication Figures
-![Figure 1: Hartmann Boundary Layer Collapse and Smolentsev Pressure Drop Regimes](figures/figure1_vector.svg)
+![Figure 1: Hartmann Boundary Layer Collapse and Exact Hunt/Shercliff Square-Duct Pressure Gradients](figures/figure1_vector.svg)
 ![Figure 2: Hartmann Number and Stuart Interaction Parameter Scaling](figures/figure2_vector.svg)
 
 ## Reproduction & Verification
 ```bash
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
-python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 20/20 automated unit tests
-python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON
-python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
+python -m src.constants_loader        # shared-constants schema + mirror consistency report
+python -m pytest -v                   # 21/21 automated unit & peer-benchmark tests
+python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON (figures untouched)
+python3 scripts/generate_figures.py   # Regenerate deterministic 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
 python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliverables
 ```
 
 ## Artifact Inventory
-- `data/shared_physical_constants.json` — Shared physical constants, unit conversions, and constitutive closures (schema v2.1.0), mirrored byte-identically across `fusion-cross-domain-simulation-suite`, `paper-I`–`paper-IV`, and `tokamak-fusion-architecture-001` (Pass 4, 2026-12-24).
-- `src/utils.py`, `src/solver.py` — Martelli (2019) Pb-17Li viscosity & Smolentsev MHD solver
-- `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
-- `scripts/generate_figures.py` — Publication figure generator
-- `tests/test_mhd.py` — 5-test automated verification suite
-- `figures/figure{1,2}_vector.svg` — Publication-grade vector figures (300-DPI PNGs via `scripts/generate_figures.py`)
-- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
-
-> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
-
-- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
-- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
-- `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` - peer-reviewed benchmark fixtures (square-duct Shercliff 1953 / Hunt 1965 series solutions evaluated with LM-MHD-Toolbox; Martelli et al. 2019 Pb-17Li property correlations) and 6 comparison tests. Finding: at Ha = 27,216.6 the insulating 1/Ha limit agrees with the square-duct series within 1 %, but the conducting-wall correlation c_w/(1+c_w) (infinite parallel plates) exceeds the square-duct Hunt solution by ~48 % at c_w = 0.01 (0.9901 vs 0.6686 MPa/m) and ~21 % at the FCI c_w = 0.00452; the repository viscosity fit exp(1430/T) differs from the Schulz Eq. (8) form quoted by Martelli et al. (exp(1400/T)) and from the Mogahed Eq. (9) correlation they recommend.
-- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
+- `data/shared_physical_constants.json` — Shared physical constants (schema v2.1.0), mirrored byte-identically across all six fusion repositories.
+- `src/utils.py`, `src/solver.py` — Exact Hunt (1965) / Shercliff (1953) rectangular-duct Fourier series solver & Martelli et al. (2019) Table 1 Pb-17Li property correlations.
+- `scripts/generate_figures.py` — Single deterministic publication figure generator (`svg.hashsalt` + stripped metadata).
+- `scripts/build_docs.py` — WeasyPrint builder for `docs/*.pdf` deliverables.
+- `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` — 24 square-duct Shercliff/Hunt reference benchmarks and Martelli (2019) property checks (all passing within $<0.1\%$).
+- `tests/test_mhd.py`, `tests/test_shared_constants.py`, `tests/test_solver_figure_decoupling.py` — Physics, schema, and figure-decoupling verification suites.
+- `figures/figure{1,2}_vector.svg` — Committed deterministic vector figures.
+- `pyproject.toml`, `.gitignore` — Packaging metadata and binary-artifact policy.
 
 ## Key References
-- Martelli, Venturini & Utili (2019), *Fusion Eng. Des.* 138, 183–195 — doi:10.1016/j.fusengdes.2018.11.028
-- Smolentsev et al. (2010), *Fusion Eng. Des.* 85(7–9), 1107–1112 — doi:10.1016/j.fusengdes.2010.02.011
-- Smolentsev et al. (2018), *Fusion Eng. Des.* 135, 314–322 — doi:10.1016/j.fusengdes.2017.06.017
-- Shercliff (1953), *Math. Proc. Cambridge Philos. Soc.* 49(1), 136–144 — doi:10.1017/S0305004100028139
+- Shercliff, J. A. (1953), *Math. Proc. Cambridge Philos. Soc.* 49(1), 136–144 — doi:10.1017/S0305004100028139
+- Hunt, J. C. R. (1965), *J. Fluid Mech.* 21(4), 577–590 — doi:10.1017/S0022112065000344
+- Sloan, D. M., & Smith, P. (1966), *Z. Angew. Math. Mech. (ZAMM)* 46(7), 439–443 — doi:10.1002/zamm.19660460705
+- Ni, M.-J., Munipalli, R., Huang, P., Morley, N. B., & Abdou, M. A. (2007), *J. Comput. Phys.* 227(1), 205–228 — doi:10.1016/j.jcp.2007.07.023
+- Smolentsev, S., Moreau, R., & Abdou, M. (2008), *Fusion Eng. Des.* 83(5–6), 771–783 — doi:10.1016/j.fusengdes.2008.07.023
+- Smolentsev, S., Moreau, R., Bühler, L., & Mistrangelo, C. (2010), *Fusion Eng. Des.* 85(7–9), 1196–1205 — doi:10.1016/j.fusengdes.2010.02.038
+- Smolentsev, S., Rhodes, T., Pulugundla, G., et al. (2018), *Fusion Eng. Des.* 135, 314–323 — doi:10.1016/j.fusengdes.2017.06.017
+- Martelli, D., Venturini, A., & Utili, M. (2019), *Fusion Eng. Des.* 138, 183–195 — doi:10.1016/j.fusengdes.2018.11.028
 
 ## Artifact Policy & Licensing
-- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
+- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`).
 - **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
-- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`).
