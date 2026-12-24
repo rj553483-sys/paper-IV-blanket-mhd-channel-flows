@@ -1,13 +1,17 @@
 # Paper IV — High-Hartmann Shercliff-Hartmann Magnetohydrodynamic Boundary Layer Collapse and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-5%2F5%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-10%2F10%20passing-0f766e)
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-27%2C216.6%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
 
+> [!NOTE]
+> **Scope & Status:** Tier 2 — Coupled 0D/1D Screening Module (Paper IV, Pb-17Li blanket MHD channel flows). **Validity boundary:** Analytical high-Hartmann Shercliff/Hunt-type 1D MHD channel solutions and pressure-drop correlations. It is **not** a 3D MHD CFD simulation and makes no claim of experimental validation.
+> **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
+> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
 ---
 
 ## Executive Summary
@@ -31,7 +35,9 @@ $$\left|\frac{dP}{dz}\right|_{\text{cond}} = \sigma u_0 B_0^2\frac{c_w}{1 + c_w}
 ## Reproduction & Verification
 ```bash
 pip install -r requirements.txt
-pytest -v                             # 5/5 automated unit tests
+pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
+python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
+python -m pytest -v                             # 10/10 automated unit tests
 python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
@@ -49,8 +55,17 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 
+- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
+- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
+- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
+
 ## Key References
 - Martelli, Venturini & Utili (2019), *Fusion Eng. Des.* 138, 183–195 — doi:10.1016/j.fusengdes.2018.11.028
 - Smolentsev et al. (2010), *Fusion Eng. Des.* 85(7–9), 1107–1112 — doi:10.1016/j.fusengdes.2010.02.011
 - Smolentsev et al. (2018), *Fusion Eng. Des.* 135, 314–322 — doi:10.1016/j.fusengdes.2017.06.017
 - Shercliff (1953), *Math. Proc. Cambridge Philos. Soc.* 49(1), 136–144 — doi:10.1017/S0305004100028139
+
+## Artifact Policy & Licensing
+- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
+- **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
