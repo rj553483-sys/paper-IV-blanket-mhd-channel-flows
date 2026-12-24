@@ -231,7 +231,7 @@ def cover_letter_html(title, journal, repo, summary_bullets):
 <p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
 <strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
+Independent Researcher, Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -266,7 +266,7 @@ p4_main = f"""
 <h1 class="paper-title">{t4}</h1>
 <div class="author-block">
   <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+  Independent Researcher, Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
@@ -311,7 +311,19 @@ p4_main = f"""
 
 <h2>4. Physical Discussion, Nuances &amp; Limitations</h2>
 <p><strong>Finite Square Duct vs. Infinite Parallel Plates:</strong> The closed-form correlation K = c<sub>w</sub> / (1 + c<sub>w</sub>) applies strictly to infinite parallel plates (b/a &rarr; &infin;). In a square duct (b/a = 1) with insulating side walls, induced currents redistribute through the &delta;<sub>S</sub> = a/&radic;Ha side-wall layers, driving M-shaped Hunt jets and lowering the pressure gradient by ~32% relative to parallel plates (e.g. 0.6686 vs. 0.9901 MPa/m at Ha = 27,216.6, and 0.5411 vs. 0.8230 MPa/m at the Martelli Table 1 design point).</p>
-<p><strong>Cross-Repository Operating-Point Handoff (10 T / 723.15 K vs. ARC 9.2 T / 702.8 K):</strong> This standalone benchmark evaluates an exact square Pb-17Li duct (b/a = 1) at B<sub>0</sub> = 10.0 T and T = 723.15 K using Martelli et al. (2019) Table 1 properties (Ha = 31,766.1, &delta;<sub>H</sub> = 3.148 &mu;m, dP/dz = 0.5411 MPa/m at c<sub>w</sub> = 0.01). In the companion <code>fusion-cross-domain-simulation-suite</code> (Phase 3), the coupled orchestrator evaluates the ARC Table 1 operating point (B<sub>0</sub> = 9.2 T, T<sub>blk</sub> = 702.8 K) with its coupled property set and wide-channel screening model (Ha = 24,436.3, &delta;<sub>H</sub> = 4.09 &mu;m, dP/dz = 0.8448 MPa/m); the numerical differences reflect operating point, property set, and duct-geometry regime strictly rather than solver disagreement.</p>
+<p><strong>Cross-Repository MHD Operating-Point Mapping (Paper IV 10 T / 723.15 K vs. Suite Phase 3 ARC 9.2 T / 702.8 K):</strong> Phase 3 of the companion <code>fusion-cross-domain-simulation-suite</code> and this standalone Paper IV benchmark report different Hartmann numbers and pressure gradients. The table below maps the magnetic field, Pb-17Li temperature, property set, wall-conductance ratios, and pressure-drop model of each calculation side by side, so the difference is traceable to those inputs and is not a solver contradiction. Neither result supersedes the other. For reference, evaluating the Paper IV Hunt solver with Martelli (2019) properties at the suite operating point (B<sub>0</sub> = 9.2 T, 702.8 K) gives Ha = 28,075.2 and |dP/dz| = 0.4722 MPa/m at c<sub>w</sub> = 0.01.</p>
+<table class="mhd-map">
+  <thead><tr><th>Quantity</th><th>Paper IV standalone benchmark (<code>paper-IV-blanket-mhd-channel-flows</code>)</th><th>Suite Phase 3, coupled ARC baseline (<code>fusion-cross-domain-simulation-suite</code>)</th></tr></thead>
+  <tbody>
+    <tr><td>Toroidal field B<sub>0</sub></td><td>10.0 T</td><td>9.2 T (ARC Table 1, Sorbom et al. 2015)</td></tr>
+    <tr><td>Pb-17Li temperature</td><td>723.15 K</td><td>702.8 K (coupled blanket energy balance)</td></tr>
+    <tr><td>Pb-17Li property set</td><td>Martelli et al. (2019) Table 1: &sigma; = 8.312&times;10<sup>5</sup> S/m, &mu; = 8.237&times;10<sup>&minus;4</sup> Pa&middot;s</td><td>Suite correlations anchored at &sigma;(723 K) = 1.0&times;10<sup>6</sup> S/m, &mu;(723 K) = 1.35&times;10<sup>&minus;3</sup> Pa&middot;s, giving &sigma; = 1.0081&times;10<sup>6</sup> S/m, &mu; = 1.429&times;10<sup>&minus;3</sup> Pa&middot;s</td></tr>
+    <tr><td>Wall conductance ratios c<sub>w</sub></td><td>0.01 (conducting) / 0.00452 (SiC FCI) / 0 (insulating)</td><td>0.01 (conducting) / 0.0045203 (SiC FCI) / 0 (insulating)</td></tr>
+    <tr><td>Pressure-drop model</td><td>Exact Hunt (1965) Case II square-duct Fourier series (b/a = 1, insulating side walls); Shercliff (1953) series for the insulating duct</td><td>Conducting-wall and FCI: dP/dz = &sigma;u<sub>0</sub>B<sub>0</sub><sup>2</sup>c<sub>w</sub>/(1 + c<sub>w</sub>) (the Hunt infinite-parallel-plate limit); insulating: dP/dz = &sigma;u<sub>0</sub>B<sub>0</sub><sup>2</sup>/Ha</td></tr>
+    <tr><td>Hartmann number Ha = B<sub>0</sub>a&radic;(&sigma;/&mu;), a = 0.1 m</td><td>31,766.1</td><td>24,436.3</td></tr>
+    <tr><td>|dP/dz| conducting / FCI / insulating (MPa/m)</td><td>0.5411 / 0.3043 / 0.002629</td><td>0.8448 / 0.3840 / 0.00349</td></tr>
+  </tbody>
+</table>
 <p><strong>Limitations:</strong> The analytical Hunt/Shercliff Fourier series treats steady, laminar, fully developed flow in straight uniform-field ducts with insulating side walls and thin conducting Hartmann walls. It excludes 3D fringing-field and manifold losses, buoyancy-driven mixed convection under volumetric nuclear heating, and FCI pressure-equalization slot leakage currents.</p>
 
 <h2>5. Conclusions</h2>
