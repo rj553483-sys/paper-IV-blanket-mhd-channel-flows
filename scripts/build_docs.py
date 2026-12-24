@@ -28,7 +28,7 @@ CSS = """
     color: #64748b;
   }
   @bottom-left {
-    content: "Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)";
+    content: "Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523) | Release: December 24, 2026";
     font-family: 'DejaVu Sans', sans-serif;
     font-size: 7.5pt;
     color: #64748b;
@@ -228,10 +228,10 @@ def cover_letter_html(title, journal, repo, summary_bullets):
     bullets = "".join(f"<li>{b}</li>" for b in summary_bullets)
     return f"""
 <div class="journal-banner">Cover Letter — Submission to {journal}</div>
-<p><strong>Date:</strong> December 23, 2026<br/>
+<p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
-<strong>From:</strong> Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)</p>
+<strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
+Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -241,7 +241,7 @@ Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Progra
 <p>All governing solvers, automated <code>pytest</code> verification suites, raw benchmark CSV/JSON datasets, and publication-grade figure generators are publicly archived in our companion repository (<code>github.com/rj553483-sys/{repo}</code>) under an open license. Every numerical value reported in the manuscript tables and figures is programmatically verified against the repository test suite.</p>
 <h3>Declarations</h3>
 <p>The author declares that this manuscript is original, has not been published previously, and is not under consideration elsewhere. No conflicts of interest exist. All physical constants and literature correlations have been audited against peer-reviewed primary sources with verified DOIs.</p>
-<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
+<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob J. Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
 
 def highlights_html(title, journal, items):
@@ -249,7 +249,7 @@ def highlights_html(title, journal, items):
     return f"""
 <div class="journal-banner">Research Highlights — {journal}</div>
 <h1 class="paper-title" style="font-size:13.5pt;">{title}</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>Manuscript Highlights</h2>
 <ul>{lis}</ul>
 """
@@ -262,11 +262,11 @@ j4 = "Fusion Engineering and Design (Elsevier)"
 t4 = "Exact Hunt-Shercliff Magnetohydrodynamic Duct Flow and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels"
 
 p4_main = f"""
-<div class="journal-banner">Research Article — {j4}</div>
+<div class="journal-banner">Research Article — {j4} | December 24, 2026</div>
 <h1 class="paper-title">{t4}</h1>
 <div class="author-block">
-  <span class="author-name">Jacob James Rasmussen<sup>1,2</sup></span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  <sup>1</sup>Independent Researcher, Shell Lake, WI 54871, USA &nbsp;&bull;&nbsp; <sup>2</sup>Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
+  <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
@@ -311,6 +311,7 @@ p4_main = f"""
 
 <h2>4. Physical Discussion, Nuances &amp; Limitations</h2>
 <p><strong>Finite Square Duct vs. Infinite Parallel Plates:</strong> The closed-form correlation K = c<sub>w</sub> / (1 + c<sub>w</sub>) applies strictly to infinite parallel plates (b/a &rarr; &infin;). In a square duct (b/a = 1) with insulating side walls, induced currents redistribute through the &delta;<sub>S</sub> = a/&radic;Ha side-wall layers, driving M-shaped Hunt jets and lowering the pressure gradient by ~32% relative to parallel plates (e.g. 0.6686 vs. 0.9901 MPa/m at Ha = 27,216.6, and 0.5411 vs. 0.8230 MPa/m at the Martelli Table 1 design point).</p>
+<p><strong>Cross-Repository Operating-Point Handoff (10 T / 723.15 K vs. ARC 9.2 T / 702.8 K):</strong> This standalone benchmark evaluates an exact square Pb-17Li duct (b/a = 1) at B<sub>0</sub> = 10.0 T and T = 723.15 K using Martelli et al. (2019) Table 1 properties (Ha = 31,766.1, &delta;<sub>H</sub> = 3.148 &mu;m, dP/dz = 0.5411 MPa/m at c<sub>w</sub> = 0.01). In the companion <code>fusion-cross-domain-simulation-suite</code> (Phase 3), the coupled orchestrator evaluates the ARC Table 1 operating point (B<sub>0</sub> = 9.2 T, T<sub>blk</sub> = 702.8 K) with its coupled property set and wide-channel screening model (Ha = 24,436.3, &delta;<sub>H</sub> = 4.09 &mu;m, dP/dz = 0.8448 MPa/m); the numerical differences reflect operating point, property set, and duct-geometry regime strictly rather than solver disagreement.</p>
 <p><strong>Limitations:</strong> The analytical Hunt/Shercliff Fourier series treats steady, laminar, fully developed flow in straight uniform-field ducts with insulating side walls and thin conducting Hartmann walls. It excludes 3D fringing-field and manifold losses, buoyancy-driven mixed convection under volumetric nuclear heating, and FCI pressure-equalization slot leakage currents.</p>
 
 <h2>5. Conclusions</h2>
@@ -332,7 +333,7 @@ p4_main = f"""
 p4_supp = f"""
 <div class="journal-banner">Supplementary Information — {j4}</div>
 <h1 class="paper-title" style="font-size:14pt;">Supplementary Information: {t4}</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Temperature-Dependent Martelli et al. (2019) Table 1 Pb-17Li Properties &amp; Ha Ledger</h2>
 <table>
   <thead><tr><th>Temp T (K)</th><th>&rho; (kg/m<sup>3</sup>)</th><th>&sigma; (MS/m)</th><th>&mu;<sub>Mogahed</sub> (mPa&middot;s)</th><th>&mu;<sub>Schulz</sub> (mPa&middot;s)</th><th>Ha (Mogahed)</th><th>Ha (Schulz)</th></tr></thead>
