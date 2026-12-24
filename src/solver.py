@@ -11,6 +11,12 @@ Updated for peer-reviewed physical self-consistency:
   insulating-wall Shercliff (c_w = 0 -> 0.00367 MPa/m) regimes per Smolentsev et al. (2010, 2018).
 """
 
+# Figure policy: this solver does NOT write figures by default. The committed
+# figures/*_vector.svg are produced solely by scripts/generate_figures.py (the single
+# deterministic figure builder). Legacy solver-side diagnostic plots are written only
+# with the explicit flag `--write-figures`, and then only to a scratch directory
+# (default `scratch/solver_figures/`, git-ignored), never to figures/.
+import argparse
 import os
 import json
 import numpy as np
@@ -109,9 +115,9 @@ class MHDSolver:
         return pd.DataFrame(results)
 
 
-def generate_artifacts(output_dir):
+def generate_artifacts(output_dir, figure_dir=None):
+    """Write CSV/JSON data under output_dir. Diagnostic figure1 is written only if figure_dir is given."""
     os.makedirs(os.path.join(output_dir, "data"), exist_ok=True)
-    os.makedirs(os.path.join(output_dir, "figures"), exist_ok=True)
 
     solver = MHDSolver()
     ha_phys = solver.physical_ha
@@ -162,6 +168,14 @@ def generate_artifacts(output_dir):
     with open(json_path, "w") as f:
         json.dump(benchmark_json, f, indent=4)
 
+    # 3. Legacy diagnostic plot (opt-in only; committed figures come from scripts/generate_figures.py)
+    if figure_dir is not None:
+        _write_diagnostic_figure(solver, figure_dir, ha_phys, delta_H_phys)
+
+
+def _write_diagnostic_figure(solver, figure_dir, ha_phys, delta_H_phys):
+    """Legacy solver-side diagnostic plot (NOT the committed publication figures)."""
+    os.makedirs(figure_dir, exist_ok=True)
     # 3. Generate Visual Plot
     fig, ax1 = plt.subplots(figsize=(8, 5), dpi=300)
     y_phys, u_phys, _, _ = solver.compute_profile(ha_phys)
@@ -182,13 +196,42 @@ def generate_artifacts(output_dir):
     ax1.legend(loc='lower center')
     plt.tight_layout()
 
-    fig.savefig(os.path.join(output_dir, "figures", "figure1_300dpi.png"), dpi=300)
-    fig.savefig(os.path.join(output_dir, "figures", "figure1_vector.svg"))
+    fig.savefig(os.path.join(figure_dir, "figure1_300dpi.png"), dpi=300)
+    fig.savefig(os.path.join(figure_dir, "figure1_vector.svg"))
     plt.close(fig)
 
 
+
+def _resolve_figure_dir(write_figures, figure_dir, root_dir, parser):
+    """Return the scratch directory for opt-in legacy diagnostic plots, or None.
+
+    Committed figures/*_vector.svg are produced solely by scripts/generate_figures.py;
+    writing into the committed figures/ directory is refused.
+    """
+    if not write_figures:
+        if figure_dir is not None:
+            parser.error('--figure-dir requires --write-figures')
+        return None
+    committed = os.path.realpath(os.path.join(root_dir, 'figures'))
+    out = os.path.realpath(figure_dir or os.path.join(root_dir, 'scratch', 'solver_figures'))
+    if os.path.commonpath([out, committed]) == committed:
+        parser.error('refusing to write into committed figures/; use scripts/generate_figures.py')
+    return out
+
+
 if __name__ == "__main__":
-    import sys
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    generate_artifacts(out_dir)
-    print(f"Generated Paper IV MHD artifacts in {out_dir}")
+    parser = argparse.ArgumentParser(description="Paper IV MHD solver (writes CSV/JSON data only by default).")
+    parser.add_argument('output_dir', nargs='?', default=None,
+                        help='directory under which data/ CSV & JSON are written (default: repository root)')
+    parser.add_argument('--write-figures', action='store_true',
+                        help='also write the legacy diagnostic plot to a scratch directory (never figures/)')
+    parser.add_argument('--figure-dir', default=None,
+                        help='scratch directory for --write-figures (default: scratch/solver_figures)')
+    args = parser.parse_args()
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    out_dir = args.output_dir if args.output_dir is not None else repo_root
+    fig_out = _resolve_figure_dir(args.write_figures, args.figure_dir, repo_root, parser)
+    generate_artifacts(out_dir, figure_dir=fig_out)
+    print(f"Generated Paper IV MHD data artifacts in {out_dir}")
+    if fig_out is not None:
+        print(f"Legacy diagnostic plot written to {fig_out} (committed figures: scripts/generate_figures.py).")
