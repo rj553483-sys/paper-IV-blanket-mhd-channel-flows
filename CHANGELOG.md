@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-12-24 (cross-repo MHD operating-point note)
+
+- README: added a cross-repository note explaining why this Paper IV benchmark (`B0 = 10 T`, `723.15 K`, Martelli 2019 Table 1 Pb-17Li properties, exact Hunt square duct: `Ha = 31,766.1`, `dP/dz = 0.5411 MPa/m`) differs from Phase 3 of `fusion-cross-domain-simulation-suite` (`B0 = 9.2 T`, `T = 702.8 K`, suite property anchors, conducting-wall correlation: `Ha = 24,436.3`, `dP/dz = 0.8448 MPa/m`). Solver and data unchanged.
+
 ## v2.3.0 — 2026-12-24 (Exact Hunt/Shercliff Rectangular-Duct Solver & Martelli 2019 Reconciliation)
 
 ### Fixed

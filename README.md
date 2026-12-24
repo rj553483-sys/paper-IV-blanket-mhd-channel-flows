@@ -36,6 +36,21 @@ where $l = b/a$, $\alpha_k = (2k+1)\pi/(2l)$, $r_{1,k} = \frac{1}{2}(\sqrt{\math
 | Schulz Eq. (8) Viscosity Sensitivity | 0.01000 | 25,323.64 | 3.9489 | 0.5625 | Martelli (2019) Eq. 8 |
 | Frozen v2.1.0 Mirror ($\sigma=1$ MS/m, $\mu=1.35$ mPa$\cdot$s) | 0.01000 | 27,216.55 | 3.6742 | 0.6686 | Hunt (1965) Square Duct |
 
+## Cross-Repository Note: Operating Point vs. the Cross-Domain Suite (Phase 3)
+
+This repository and Phase 3 of [`fusion-cross-domain-simulation-suite`](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite) report different Hartmann numbers and pressure gradients because they evaluate different operating points, Pb-17Li property sets, and pressure-drop models. Neither result supersedes the other.
+
+| | This repository (Paper IV benchmark) | Suite Phase 3 (coupled ARC baseline) |
+|---|---|---|
+| Toroidal field $B_0$ | $10\text{ T}$ | $9.2\text{ T}$ (ARC Table 1, Sorbom et al. 2015) |
+| Pb-17Li temperature | $723.15\text{ K}$ | $702.8\text{ K}$ (coupled blanket energy balance) |
+| Property basis | Martelli et al. (2019) Table 1: $\sigma = 8.312\times 10^5\text{ S/m}$, $\mu = 8.237\times 10^{-4}\text{ Pa}\cdot\text{s}$ | Suite correlations anchored at $\sigma(723\text{ K}) = 1.0\times 10^6\text{ S/m}$, $\mu(723\text{ K}) = 1.35\times 10^{-3}\text{ Pa}\cdot\text{s}$: $\sigma = 1.0081\times 10^6\text{ S/m}$, $\mu = 1.429\times 10^{-3}\text{ Pa}\cdot\text{s}$ |
+| Conducting-wall $dP/dz$ model | Exact Hunt (1965) Case II square-duct Fourier series, $c_w = 0.01$ | Conducting-wall correlation $dP/dz = \sigma u_0 B_0^2 c_w/(1+c_w)$, $c_w = 0.01$ (the Hunt parallel-plate $b/a \to \infty$ limit) |
+| $\mathrm{Ha} = B_0 a\sqrt{\sigma/\mu}$ ($a = 0.1\text{ m}$) | $31{,}766.1$ | $24{,}436.3$ |
+| Conducting-wall $|dP/dz|$ | $0.5411\text{ MPa/m}$ | $0.8448\text{ MPa/m}$ |
+
+For reference, evaluating this repository's Hunt solver with Martelli (2019) properties at the suite operating point ($B_0 = 9.2\text{ T}$, $702.8\text{ K}$) gives $\mathrm{Ha} = 28{,}075.2$ and $|dP/dz| = 0.4722\text{ MPa/m}$.
+
 ## Publication Figures
 ![Figure 1: Hartmann Boundary Layer Collapse and Exact Hunt/Shercliff Square-Duct Pressure Gradients](figures/figure1_vector.svg)
 ![Figure 2: Hartmann Number and Stuart Interaction Parameter Scaling](figures/figure2_vector.svg)
