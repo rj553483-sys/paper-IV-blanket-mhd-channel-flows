@@ -39,6 +39,7 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 ```
 
 ## Artifact Inventory
+- `data/shared_physical_constants.json` — Shared physical constants, unit conversions, and constitutive closures (schema v2.1.0), mirrored byte-identically across `fusion-cross-domain-simulation-suite`, `paper-I`–`paper-IV`, and `tokamak-fusion-architecture-001` (Pass 4, 2026-12-24).
 - `src/utils.py`, `src/solver.py` — Martelli (2019) Pb-17Li viscosity & Smolentsev MHD solver
 - `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
 - `scripts/generate_figures.py` — Publication figure generator
