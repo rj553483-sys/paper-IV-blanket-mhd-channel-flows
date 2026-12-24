@@ -1,9 +1,10 @@
 # Paper IV — High-Hartmann Shercliff-Hartmann Magnetohydrodynamic Boundary Layer Collapse and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-10%2F10%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-14%2F14%20passing-0f766e)
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-27%2C216.6%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
+[![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
@@ -37,7 +38,7 @@ $$\left|\frac{dP}{dz}\right|_{\text{cond}} = \sigma u_0 B_0^2\frac{c_w}{1 + c_w}
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 10/10 automated unit tests
+python -m pytest -v                             # 14/14 automated unit tests
 python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency

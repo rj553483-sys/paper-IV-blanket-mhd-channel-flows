@@ -1,0 +1,21 @@
+{
+  "title": "paper-IV-blanket-mhd-channel-flows: High-Hartmann Pb-17Li Fusion Blanket MHD Channel Flows",
+  "description": "<p>Screening-model solver, verification tests, data, and figures for high-Hartmann Shercliff/Hartmann magnetohydrodynamic boundary layers and pressure drop in Pb-17Li fusion blanket channels.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fusion energy",
+    "magnetohydrodynamics",
+    "breeding blanket",
+    "Pb-17Li",
+    "Hartmann flow"
+  ],
+  "access_right": "open"
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Repository Metadata Polish - 2026-12-24
+
+- Added live GitHub Actions CI badge to `README.md`.
+- Synchronized `CITATION.cff` (author Jacob James Rasmussen, ORCID 0009-0009-7084-6523).
+- Added `.zenodo.json` deposition metadata (used by Zenodo for any future archived release).
+
 ## Deterministic SVG Output — 2026-12-24 (Final Compliance Cleanup)
 
 - **`scripts/generate_figures.py`**: set `matplotlib.rcParams['svg.hashsalt'] = 'paper-IV-blanket-mhd-channel-flows'` so Matplotlib's internal SVG element IDs are stable across runs, and passed `metadata={"Date": None, "Creator": None}` to every `.svg` `savefig(...)` call so the generation timestamp and Matplotlib creator string are omitted.
