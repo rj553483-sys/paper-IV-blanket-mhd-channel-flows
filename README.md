@@ -5,6 +5,7 @@
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-31%2C766.1%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610738.svg)](https://doi.org/10.5281/zenodo.25610738)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)

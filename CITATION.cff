@@ -9,3 +9,11 @@ version: "2.1.0"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows"
+doi: "10.5281/zenodo.25610738"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25610738"
+    description: "Zenodo archive of version 2.3.0 (this version)"
+  - type: doi
+    value: "10.5281/zenodo.25610737"
+    description: "Zenodo concept DOI (all versions)"
