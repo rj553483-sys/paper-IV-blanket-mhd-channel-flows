@@ -1,7 +1,7 @@
 # Paper IV — Exact Hunt-Shercliff Magnetohydrodynamic Duct Flow and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-21%2F21%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-29%2F29%20passing-0f766e)
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-31%2C766.1%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
@@ -11,7 +11,7 @@
 **Affiliation:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA
 
 > [!NOTE]
-> **Scope & Status:** Tier 2 — Exact Analytical 2D Rectangular-Duct MHD Solver (Paper IV, Pb-17Li breeding-blanket channels). **Validity boundary:** Steady, laminar, fully developed Hunt (1965) Case II (conducting Hartmann walls $c_w$, insulating side walls) and Shercliff (1953) ($c_w = 0$) rectangular-duct Fourier series solutions in uniform transverse magnetic fields. It is **not** a 3D MHD CFD simulation and excludes 3D fringing-field/manifold losses, buoyancy-driven mixed convection, and FCI slot-leakage currents.
+> **Scope & Status:** Tier 2 — Exact Analytical 2D Rectangular-Duct MHD Solver (Paper IV, Pb-17Li breeding-blanket channels). **Validity boundary:** Steady, laminar, fully developed Hunt (1965) Case II (conducting Hartmann walls $c_w$, insulating side walls) and Shercliff (1953) ($c_w = 0$) rectangular-duct Fourier series solutions in uniform transverse magnetic fields. It is **not** a 3D MHD CFD simulation and excludes 3D fringing-field/manifold losses and buoyancy-driven mixed convection. A coupled 2D sparse finite-difference PDE extension independently verifies the analytical series up to Ha = 31,766.1 and adds a cracked SiC FCI wall-conductance (slot-leakage) sweep and a local Cartesian toroidal field-gradient sweep; finite-depth 3D crack or pressure-equalization slot geometry remains outside the model.
 > **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
 > **Shared constants:** `data/shared_physical_constants.json` (schema v2.1.0) is mirrored byte-identically across the six fusion repositories and validated by `src/constants_loader.py`. The active Paper IV physics solver uses primary-source **Martelli et al. (2019) Table 1** Pb-17Li correlations while retaining frozen v2.1.0 mirror traceability.
 ---
@@ -57,13 +57,16 @@ For reference, evaluating this repository's Hunt solver with Martelli (2019) pro
 ## Publication Figures
 ![Figure 1: Hartmann Boundary Layer Collapse and Exact Hunt/Shercliff Square-Duct Pressure Gradients](figures/figure1_vector.svg)
 ![Figure 2: Hartmann Number and Stuart Interaction Parameter Scaling](figures/figure2_vector.svg)
+![Figure 3: 2D PDE Hunt Benchmark and Grid Convergence up to Ha = 31,766.1](figures/fig1_hunt_benchmark_gci.png)
+![Figure 4: Cracked SiC FCI Wall-Conductance Leakage](figures/fig2_fci_defect_leakage.png)
+![Figure 5: Local Cartesian Toroidal Field-Gradient Weak-Field Channeling](figures/fig3_field_gradient_asymmetry.png)
 
 ## Reproduction & Verification
 ```bash
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + mirror consistency report
-python -m pytest -v                   # 21/21 automated unit & peer-benchmark tests
+python -m pytest -v                   # 29/29 automated unit & peer-benchmark tests
 python3 src/solver.py                 # Regenerate MHD benchmark CSV & JSON (figures untouched)
 python3 scripts/generate_figures.py   # Regenerate deterministic 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
@@ -76,8 +79,9 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 - `scripts/generate_figures.py` — Single deterministic publication figure generator (`svg.hashsalt` + stripped metadata).
 - `scripts/build_docs.py` — WeasyPrint builder for `docs/*.pdf` deliverables.
 - `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` — 24 square-duct Shercliff/Hunt reference benchmarks and Martelli (2019) property checks (all passing within $<0.1\%$).
-- `tests/test_mhd.py`, `tests/test_shared_constants.py`, `tests/test_solver_figure_decoupling.py` — Physics, schema, and figure-decoupling verification suites.
-- `figures/figure{1,2}_vector.svg` — Committed deterministic vector figures.
+- `tests/test_mhd.py`, `tests/test_2d_pde_verification.py`, `tests/test_shared_constants.py`, `tests/test_solver_figure_decoupling.py` — Analytical, 2D PDE, schema, and figure-decoupling verification suites (29/29 passing).
+- `figures/figure{1,2}_vector.svg`, `figures/fig{1_hunt_benchmark_gci,2_fci_defect_leakage,3_field_gradient_asymmetry}.png` — Committed vector and 300-DPI 2D PDE verification figures.
+- `data/hunt_benchmark_gci.csv`, `data/fci_defect_sweep.csv`, `data/fci_defect_grid_sensitivity.csv`, `data/field_gradient_sweep.csv` — Verified 2D MHD PDE benchmark, FCI defect, grid-sensitivity, and field-gradient datasets.
 - `pyproject.toml`, `.gitignore` — Packaging metadata and binary-artifact policy.
 
 ## Key References

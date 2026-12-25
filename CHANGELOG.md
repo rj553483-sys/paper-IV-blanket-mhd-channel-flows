@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.4.0 — 2026-12-24 (Independent 2D MHD PDE Verification, Cracked SiC FCI & Toroidal Field-Gradient Extensions)
+
+### Added
+- **Coupled 2D Sparse Finite-Difference MHD PDE Solver (`src/mhd_2d_pde_solver.py`, `src/grid_utils.py`):** Independently verifies steady, laminar, fully developed, inductionless MHD square-duct flow on boundary-layer-clustered grids (161²–321²) across 54 `(Ha, c_w)` pairs up to Paper IV's exact reactor operating points: `Ha = 31,766.1` (Mogahed Eq. 9), `Ha = 25,323.6` (Schulz Eq. 8), and `Ha = 24,436.3` (companion Suite Phase 3 ARC), including Paper IV's SiC FCI wall conductance `c_w = 0.00452`.
+- **Verified Production Datasets & 300-DPI Figures (`scripts/run_2d_pde_verification.py`):**
+  - `data/hunt_benchmark_gci.csv` & `figures/fig1_hunt_benchmark_gci.png`: 321² relative errors `≤ 3.19e-5` (insulating) and `≤ 2.00e-3` (conducting), with Celik et al. (2008) GCI evaluated without `abs()` masking of negative arguments (non-asymptotic rows explicitly flagged) and side-layer-clustered exact analytical jet peaks.
+  - `data/fci_defect_sweep.csv`, `data/fci_defect_grid_sensitivity.csv` & `figures/fig2_fci_defect_leakage.png`: Cracked SiC FCI wall-conductance sweep for both Paper IV's actual `c_w,base = 0.00452` baseline (`K_defect/K_intact = 1.010–1.657`, `8.0×–9.8×` below uniform `c_w = 0.50`) and idealized `1e-4` reference, with grid-converged `K_ratio` (`≤ 0.12%` spread) and centerline wall induced field `|b_top(z = 0)|` (`≤ 0.27%` spread) replacing the singular corner-sensitive metric.
+  - `data/field_gradient_sweep.csv` & `figures/fig3_field_gradient_asymmetry.png`: Local Cartesian toroidal field-gradient sweep `B0(z) = B0(1 + alpha z)` (`alpha ∈ [0, 0.25]`) documenting weak-field channeling (`K(alpha)/K(0) = 0.981–0.983` insulating, `0.922–0.934` conducting, persisting under RMS-field normalization and matching 1D local-column theory) and side-layer jet asymmetry (up to `1.72×`).
+- **Automated Verification (`tests/test_2d_pde_verification.py`):** Expanded the `pytest` suite from 21 to 29 passing checks.
+- **Manuscript Integration (`scripts/build_docs.py`):** Added Section 4 (Independent 2D MHD PDE Verification & Parametric Extensions), Table 2, Figures 3–5, and Celik et al. (2008) reference; rebuilt `docs/Main_Manuscript.pdf` and companion PDF deliverables.
+
+### Pre-Publication Polish (final audit fixes)
+- **Page 8 table header:** `th code` now uses a transparent background and inherited color, with the repository names kept on one line, so `paper-IV-blanket-mhd-channel-flows` and `fusion-cross-domain-simulation-suite` are readable on the dark header.
+- **Numerical wording:** abstract observed-order range corrected to `p_K ≈ 1.95–2.03`; abstract and Highlights now state the parallel-plate overestimate as `52.1%` at the design point (0.8230 vs. 0.5411 MPa/m); Section 4.1 describes the `δ_H/8` and `δ_S/24` wall-spacing targets and the resulting 14–18 / 36–72 nodes at `n = 321`.
+- **References:** added Sorbom et al. (2015), *Fusion Engineering and Design*, 100, 378–405, doi:10.1016/j.fusengdes.2015.07.008.
+- **Figures and layout:** moved the Figure 4 (file `figures/fig2_fci_defect_leakage.png`) top-right legend to the upper center so it no longer covers the `b_top(z)` curves; typeset Equation (5) as math; kept Equations (2) and (4) from breaking inside a term; added numbered captions for Tables 1–3; left-aligned the Supplementary S2 file-path paragraph.
+- **Metadata:** `src/__init__.py` version set to 2.4.0; README pytest badge and reproduction comment set to 29/29; README scope note and figure gallery updated for the 2D PDE, cracked-FCI, and field-gradient figures; cover letter uses "my" for the solo author.
+
 ## Unreleased — 2026-12-24 (cross-repo MHD operating-point note)
 
 - README: added a cross-repository note explaining why this Paper IV benchmark (`B0 = 10 T`, `723.15 K`, Martelli 2019 Table 1 Pb-17Li properties, exact Hunt square duct: `Ha = 31,766.1`, `dP/dz = 0.5411 MPa/m`) differs from Phase 3 of `fusion-cross-domain-simulation-suite` (`B0 = 9.2 T`, `T = 702.8 K`, suite property anchors, conducting-wall correlation: `Ha = 24,436.3`, `dP/dz = 0.8448 MPa/m`). Solver and data unchanged.
