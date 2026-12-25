@@ -1,11 +1,18 @@
 # Paper IV — Exact Hunt-Shercliff Magnetohydrodynamic Duct Flow and Pressure-Drop Mitigation in Pb-17Li Fusion Blanket Channels
 
+<!-- SCOPE-BOX-START -->
+> **Scope & Limitations (v2.4.1 — 2D Fully Developed MHD Screening & Benchmark):**
+> - **Claim tested:** Whether a sparse 2D finite-difference MHD solver reproduces exact Hunt (1965) Case II scaling up to ARC-class Hartmann numbers ($Ha = 31{,}766.1$) and bounds pressure-drop penalties from cracked SiC FCIs and toroidal field gradients.
+> - **Not proven:** 3D entrance/exit effects, axial crack leakage currents, finite wall thickness, magnetoconvection/buoyancy, or turbulent MHD transition.
+> - **What would falsify it:** A 3D full-vessel MHD simulation or liquid-metal loop experiment at reactor $Ha$ showing axial 3D current closure invalidating the 2D cracked-FCI penalty envelope ($1.01\text{--}1.66\times$).
+<!-- SCOPE-BOX-END -->
+
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
 ![Tests](https://img.shields.io/badge/pytest-29%2F29%20passing-0f766e)
 ![Hartmann](https://img.shields.io/badge/Exact%20Ha-31%2C766.1%20%40%2010%20T-b91c1c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610738.svg)](https://doi.org/10.5281/zenodo.25610738) | Concept DOI: [`10.5281/zenodo.25610737`](https://doi.org/10.5281/zenodo.25610737)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610737.svg)](https://doi.org/10.5281/zenodo.25610737) | Concept DOI: [`10.5281/zenodo.25610737`](https://doi.org/10.5281/zenodo.25610737)
 
 **Author:** Jacob J. Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA

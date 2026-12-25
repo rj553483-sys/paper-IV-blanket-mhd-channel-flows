@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software or research, please cite it as below."
+message: "If you use this software or manuscript, please cite it as below."
 authors:
   - family-names: "Rasmussen"
-    given-names: "Jacob James"
+    given-names: "Jacob J."
     orcid: "https://orcid.org/0009-0009-7084-6523"
-title: "paper-IV-blanket-mhd-channel-flows"
-version: "2.4.0"
+    affiliation: "Independent Researcher, Wisconsin, USA"
+title: "Paper IV: High-Hartmann 2D MHD Duct-Flow Benchmarks and Cracked-FCI Screening for ARC-Class Liquid-Metal Blankets"
+version: "2.4.1"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows"
@@ -13,4 +14,4 @@ doi: "10.5281/zenodo.25610737"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25610737"
-    description: "Zenodo concept DOI (all versions)"
+    description: "Zenodo Concept DOI (resolves to latest version)"
